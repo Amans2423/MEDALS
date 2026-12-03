@@ -9,6 +9,27 @@
 <style>
 *{box-sizing:border-box}
 body{
+  <div style="text-align:center;padding:15px;color:#ddd;">
+  👁️ Total Visits: <strong id="visitorCount">25+</strong>
+</div>
+
+<script>
+const pageId = "amans2423.MEDALS";
+const startingCount = 25;
+
+fetch(
+  "https://visitor-badge.one9x.com/count?page_id=" +
+  encodeURIComponent(pageId)
+)
+.then(response => response.json())
+.then(data => {
+  document.getElementById("visitorCount").textContent =
+    startingCount + Number(data.value || 0);
+})
+.catch(() => {
+  document.getElementById("visitorCount").textContent = "25+";
+});
+</script>
   margin:0;font-family:Arial,sans-serif;
   background:#0b1020;color:white;
 }
